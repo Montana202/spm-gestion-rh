@@ -1,4 +1,4 @@
-const CACHE = 'spm-rh-pwa-v058-updater-1';
+const CACHE = 'spm-rh-pwa-v059-signup-1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './cloud-sync.js', './mobile.css', './ios-input-fix.js', './app-update.js', './icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
