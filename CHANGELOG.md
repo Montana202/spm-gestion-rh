@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.11] — 10 décembre 2026
+
+### Amélioré
+- Dans **Planning → Modifier une journée**, toute modification du **début planifié** ou de la **fin planifiée** reporte automatiquement la même heure dans le champ **effectué** correspondant.
+- Les heures effectuées restent modifiables indépendamment après ce préremplissage (retard, prolongation, etc.).
+- Aucun changement des règles de comptabilisation, des compteurs ou de Firebase.
+
 ## [0.5.10] — 10 décembre 2026
 
 ### Modifié
