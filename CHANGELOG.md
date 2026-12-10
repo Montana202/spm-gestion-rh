@@ -6,6 +6,17 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.12] — 10 décembre 2026
+
+### Optimisé
+- Le bouton **Imprimer / enregistrer en PDF** ouvre une feuille d'impression légère contenant uniquement la fiche de salaire actuellement affichée.
+- Suppression du recalcul systématique de la fiche lors de la demande d'impression, afin de limiter le temps de préparation.
+- Conservation d'un bouton d'impression manuel dans la feuille isolée et repli sur l'impression classique lorsque les fenêtres sont bloquées.
+- Aucun changement des calculs de salaire, de la synchronisation Firebase ou des données enregistrées.
+
+### À vérifier
+- Temps réel d'ouverture de la boîte de dialogue et comportement de la nouvelle fenêtre selon le navigateur (PC, Safari iOS, PWA installée).
+
 ## [0.5.11] — 10 décembre 2026
 
 ### Amélioré
