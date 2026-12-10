@@ -6,6 +6,8 @@
   if (!btn) return;
 
   btn.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopImmediatePropagation(); // empêcher l'ancien onclick de lancer une deuxième impression
     // L'application a déjà rendu la fiche dans l'onglet Salaire.
     // Ne pas rappeler salary() ici : on imprime le mois déjà affiché.
     const paper = document.querySelector('#salary .salary-paper');
