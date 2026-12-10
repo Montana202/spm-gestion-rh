@@ -6,6 +6,17 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.14] — 10 décembre 2026
+
+### Optimisé — iPhone uniquement
+- Sur iPhone, le bouton **Enregistrer en PDF** génère directement un PDF local depuis les lignes de la fiche de salaire affichée, sans ouvrir de page intermédiaire ni passer par le moteur d'impression du navigateur.
+- Ouverture de la feuille de partage iOS (notamment **Enregistrer dans Fichiers**) lorsque celle-ci est disponible ; téléchargement direct en solution de repli.
+- Sur **PC**, le bouton conserve **Imprimer / enregistrer en PDF** et la boîte de dialogue d'impression habituelle, sans aucun changement de comportement.
+- Aucun changement des calculs salariaux ou des données Firebase.
+
+### À vérifier
+- Présentation et export effectifs du PDF dans Safari et la PWA iPhone ; l'export PDF direct utilise une mise en page spécifique et non une reproduction pixel par pixel du navigateur.
+
 ## [0.5.13] — 10 décembre 2026
 
 ### Corrigé
