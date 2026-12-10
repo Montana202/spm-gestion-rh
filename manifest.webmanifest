@@ -1,0 +1,25 @@
+{
+  "name": "SPM Gestion RH",
+  "short_name": "SPM RH",
+  "description": "Planning et décompte RH personnel (prototype)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#101e36",
+  "lang": "fr-CH",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
