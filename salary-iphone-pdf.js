@@ -7,6 +7,7 @@
   const btn = document.getElementById('printSalary');
   if (!btn) return;
   btn.textContent = 'Enregistrer en PDF';
+  btn.onclick = null; // l'impression native reste réservée au PC
 
   const special = {'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,
     'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,
