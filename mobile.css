@@ -171,10 +171,9 @@
   }
 }
 
-/* v0.5.10 — supprime le zoom par double-tap dans l'interface tactile,
-   sans désactiver le pincement pour zoomer (accessibilité). */
+/* v0.5.10 — navigation tactile sans zoom par double-tap ni pincement. */
 @media (pointer: coarse) {
   html, body, button, a, input, select, textarea, .tabs, .calendar, .day, .card, .surface {
-    touch-action: manipulation;
+    touch-action: pan-x pan-y;
   }
 }
