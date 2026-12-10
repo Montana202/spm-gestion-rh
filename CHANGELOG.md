@@ -6,6 +6,15 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.10] — 10 décembre 2026
+
+### Modifié
+- Désactivation du zoom tactile par **double-tap** et **pincement à deux doigts** sur iPhone, tout en conservant le défilement à un doigt.
+- Renouvellement du cache de la PWA.
+
+### Accessibilité
+- La désactivation du zoom peut gêner les personnes utilisant l'agrandissement de page. Les réglages d'accessibilité d'iOS restent disponibles indépendamment de l'application.
+
 ## [0.5.9] — 10 décembre 2026
 
 ### Modifié
