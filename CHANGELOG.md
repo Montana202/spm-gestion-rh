@@ -6,6 +6,16 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.13] — 10 décembre 2026
+
+### Corrigé
+- Suppression de la page intermédiaire introduite dans l’impression de la fiche de salaire en 0.5.12, qui restait ouverte sur iPhone.
+- Retour à la boîte d’impression native depuis l’application, sans recalcul de la fiche déjà affichée.
+- Dans **Vacances**, le champ **« Au (inclus) »** est automatiquement réglé au **lendemain de la date « Du »** dès que celle-ci est modifiée, y compris en fin de mois ou d’année. La date de fin reste librement modifiable.
+
+### À vérifier
+- Délai de la boîte d’impression native sur iOS et sur PC, ainsi que l’apparence du PDF.
+
 ## [0.5.12] — 10 décembre 2026
 
 ### Optimisé
