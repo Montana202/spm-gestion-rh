@@ -6,6 +6,28 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.15] — 11 décembre 2026
+
+### Ajouté — Allocations municipales pour enfants
+- Dans **Paramètres → Salaire et déductions**, nouvelle rubrique permettant d'ajouter ou de retirer des enfants, avec date de naissance, repère facultatif, situation à charge et dates de formation.
+- Calcul mensuel indicatif de l'allocation **complémentaire municipale** selon l'art. 3 du règlement LC 21 152.8 : 100 CHF par enfant de moins de 18 ans (150 CHF à partir du troisième) ou 125 CHF pour un enfant de 16 à 25 ans en formation (175 CHF à partir du troisième).
+- Montant séparé dans la **fiche de salaire**, avec total estimé après ajout de l'allocation. Les allocations cantonales ne sont pas calculées.
+- Prise en compte des enfants dans la sauvegarde JSON et la synchronisation Firebase.
+
+### Amélioré — Planning
+- « Placement d'un demi-CA » renommé **« Placement de la plage »**.
+- Pour les deux types de **demi-CA**, désactivation de « Plage personnalisée » et calage automatique sur la première ou la deuxième moitié du service.
+- Affichage conditionnel des horaires planifiés, des horaires effectués, du compteur de récupération, de l'origine des CA et des sections de plages/HS, selon la nature de la journée.
+- Horaires **effectués** visibles pour **Service** et **Formation**.
+
+### Corrigé — Interface PC
+- Case « Saisir manuellement le traitement de base » alignée à gauche de son libellé.
+
+### Précautions réglementaires
+- L'allocation calculée est indicative : le règlement exige une demande et des justificatifs auprès des RH (art. 4 et 5).
+- L'annexe sur la répartition par enfant mentionnée à l'art. 3 n'était pas jointe au document fourni. Le rang est provisoirement déduit de l'ordre des naissances enregistrées.
+- Le règlement ne détaille pas les incidences sur les cotisations ni les règles de prorata au mois de l'anniversaire. La simulation indique donc l'allocation **séparément du net salarial** et doit être validée avec les RH.
+
 ## [0.5.14] — 10 décembre 2026
 
 ### Optimisé — iPhone uniquement
