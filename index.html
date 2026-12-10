@@ -290,6 +290,79 @@ el('capMonth').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">$
 el('capMonth').onchange=()=>settingsUI();el('saveCapMonth').onclick=()=>{let m=Number(el('capMonth').value);if(m===1||m===12){alert('Pas de retenue CAP en janvier et décembre.');return;}let v=Number(el('capOverride').value);if(!Number.isFinite(v)||v<0){alert('Montant CAP invalide');return;}let p={...payFor(state.year)};p.capMonths={...(p.capMonths||{}),[m]:v};state.yearPay[state.year]=p;save();render();};
 // Additional validation for the first 2025-2026 holiday tables and the statutory 2027 official table.
 
+
+/* Allocations municipales pour enfants (LC 21 152.8, art. 3).
+   Ceci est une simulation mensuelle, distincte des allocations cantonales.
+   Aucune prétention à la validation RH ou aux règles de prorata. */
+function municipalChildAllowance(y,m){
+ const list=Array.isArray(state.children)?state.children:[];
+ const first=String(y)+'-'+pad(m)+'-01';
+ const lastDate=new Date(Date.UTC(y,m,0));
+ const end=lastDate.toISOString().slice(0,10);
+ const ordered=list.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.birth||''))
+   .slice().sort((a,b)=>a.birth.localeCompare(b.birth)||(String(a.id).localeCompare(String(b.id))));
+ const details=ordered.map((child,i)=>{
+   const [by,bm,bd]=child.birth.split('-').map(Number);
+   const age=y-by-(m<bm || (m===bm && lastDate.getUTCDate()<bd)?1:0);
+   const under18=age>=0&&age<18;
+   const studyActive=!!child.studies&&!!child.studyStart
+      &&child.studyStart<=end&&(!child.studyEnd||child.studyEnd>=first);
+   const studyQualified=studyActive&&age>=16&&age<=25
+      &&(y<by+25||(y===by+25&&m<=bm));
+   const eligible=child.dependent!==false&&child.birth<=end&&(under18||studyQualified);
+   // Formation applicable à partir de 16 ans ; priorité à son tarif.
+   const amount=eligible?(i>=2?(studyQualified?175:150):(studyQualified?125:100)):0;
+   return {child,rank:i+1,age,amount,studyQualified,eligible};
+ });
+ return {total:details.reduce((n,d)=>n+d.amount,0),details};
+}
+function renderChildren(){
+ const list=el('childrenList');
+ if(!list)return;
+ const children=Array.isArray(state.children)?state.children:[];
+ const ordered=children.slice().sort((a,b)=>String(a.birth).localeCompare(String(b.birth)));
+ list.innerHTML=ordered.length?ordered.map((c,i)=>
+   '<div class="entry"><div><b>'+esc(c.label||('Enfant '+(i+1)))+'</b><small>Né(e) le '+esc(c.birth||'')+
+   (c.studies?' · Formation du '+esc(c.studyStart||'')+(c.studyEnd?' au '+esc(c.studyEnd):' (en cours)'):'')+
+   (c.dependent===false?' · Droit non confirmé':'')+
+   '</small></div><button type="button" class="btn danger small" data-child-remove="'+esc(c.id)+'">Supprimer</button></div>'
+ ).join(''):'<p class="mini">Aucun enfant enregistré.</p>';
+ list.querySelectorAll('[data-child-remove]').forEach(button=>button.onclick=()=>{
+   if(!confirm('Supprimer cet enfant des paramètres et des simulations salariales ?'))return;
+   state.children=(state.children||[]).filter(c=>String(c.id)!==button.dataset.childRemove);
+   save();renderChildren();salary();
+ });
+ const allowance=municipalChildAllowance(state.year,Number(el('salaryMonth').value||1));
+ el('childrenAllowancePreview').textContent='Allocation municipale complémentaire estimée pour '+pad(Number(el('salaryMonth').value||1))+'.'+state.year+' : '+money(allowance.total)+' / mois. Montants soumis à confirmation RH. Les allocations cantonales ne sont pas comprises.';
+}
+el('childStudies').addEventListener('change',()=>{
+ for(const id of ['childStudyStartField','childStudyEndField'])el(id).hidden=!el('childStudies').checked;
+});
+el('addChild').addEventListener('click',()=>{
+ const birth=el('childBirth').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)||birth>new Date().toISOString().slice(0,10)){
+   alert('Indique une date de naissance valide, non future.');return;
+ }
+ const studies=el('childStudies').checked;
+ const start=el('childStudyStart').value,end=el('childStudyEnd').value;
+ if(studies&&(!start||(end&&end<start))){
+   alert('Indique le début de formation et vérifie que sa date de fin est postérieure au début.');return;
+ }
+ if((state.children||[]).some(c=>c.birth===birth && c.label.trim().toLowerCase()===el('childLabel').value.trim().toLowerCase())){
+   alert('Cet enfant semble déjà présent.');return;
+ }
+ if(!Array.isArray(state.children))state.children=[];
+ state.children.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+   birth,label:el('childLabel').value.trim(),dependent:el('childDependent').checked,
+   studies,studyStart:studies?start:'',studyEnd:studies?end:''});
+ save();
+ for(const id of ['childBirth','childLabel','childStudyStart','childStudyEnd'])el(id).value='';
+ el('childDependent').checked=true;el('childStudies').checked=false;
+ for(const id of ['childStudyStartField','childStudyEndField'])el(id).hidden=true;
+ renderChildren();salary();
+});
+el('salaryMonth').addEventListener('change',renderChildren);
+
 render();
 
 // Activation du fonctionnement hors ligne sur HTTPS (ou localhost).
