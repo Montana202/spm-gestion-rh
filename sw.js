@@ -1,5 +1,5 @@
-const CACHE = 'spm-rh-pwa-v056-ios-inputs-1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './cloud-sync.js', './mobile.css', './icons/icon.svg'];
+const CACHE = 'spm-rh-pwa-v057-input-fit-1';
+const ASSETS = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './cloud-sync.js', './mobile.css', './ios-input-fix.js', './icons/icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
