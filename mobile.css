@@ -117,3 +117,56 @@
   #spmCloudBar,#spmCloudModal,.tabs { display:none!important; }
   body { padding-bottom:0!important; }
 }
+
+/* Correctif iOS Safari v0.5.6 : les contrôles natifs heure/date ne doivent
+   jamais augmenter la largeur de la grille ni dépasser leur carte. */
+@media screen and (max-width: 740px) {
+  #planning .columns,
+  #planning .surface,
+  #planning .fields,
+  #planning .field,
+  #settings .fields,
+  #settings .field,
+  #vacations .fields,
+  #vacations .field,
+  .settingbox {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .fields > .field {
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+  .field > input,
+  .field > select,
+  .field > textarea,
+  .settingbox input,
+  .settingbox select {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  /* Le champ Safari possède parfois une largeur intrinsèque supérieure à 100 %. */
+  input[type="time"],
+  input[type="date"],
+  input[type="datetime-local"] {
+    display: block;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+  }
+  input[type="time"]::-webkit-date-and-time-value,
+  input[type="date"]::-webkit-date-and-time-value {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    text-align: center;
+  }
+}
