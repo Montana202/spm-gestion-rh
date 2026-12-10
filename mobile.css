@@ -1,0 +1,119 @@
+/* SPM Gestion RH — optimisation téléphone v0.5.5
+   Présentation uniquement : aucun changement des calculs ou de la sauvegarde. */
+@media screen and (max-width: 740px) {
+  :root { -webkit-text-size-adjust:100%; }
+  body { overflow-x:hidden; padding-bottom:calc(84px + env(safe-area-inset-bottom,0px)); }
+  header {
+    padding:calc(13px + env(safe-area-inset-top,0px)) 14px 12px;
+    gap:8px; align-items:center;
+  }
+  header h1 { font-size:19px; letter-spacing:-.35px; line-height:1.2; }
+  header p { display:none; }
+  header .pill { font-size:10px; padding:5px 8px; white-space:nowrap; }
+  .layout { padding:14px 10px 18px; max-width:100%; }
+  .tabs {
+    position:fixed; z-index:1300; bottom:0; left:0; right:0;
+    margin:0; padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));
+    display:grid; grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:2px; background:rgba(255,255,255,.97);
+    border-top:1px solid #d6e1ee; box-shadow:0 -4px 16px #1b315c13;
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  }
+  .tabs button {
+    min-width:0; min-height:52px; padding:5px 1px 4px; border:0;
+    border-radius:8px; display:flex; flex-direction:column;
+    justify-content:center; align-items:center; gap:4px;
+    background:transparent; color:#465d7a; font-size:9px; line-height:1.15;
+    font-weight:650; overflow-wrap:anywhere;
+  }
+  .tabs button::before {
+    content:''; display:block; width:20px; height:20px;
+    background-color:currentColor;
+    -webkit-mask:var(--spm-icon) center / contain no-repeat;
+    mask:var(--spm-icon) center / contain no-repeat;
+  }
+  .tabs button[data-tab="dashboard"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M3 3h8v8H3zm10 0h8v5h-8zm0 7h8v11h-8zM3 13h8v8H3z'/%3E%3C/svg%3E"); }
+  .tabs button[data-tab="planning"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6 2h2v3h8V2h2v3h3v17H3V5h3zm13 9H5v9h14zm0-4H5v2h14zM7 13h4v4H7z'/%3E%3C/svg%3E"); }
+  .tabs button[data-tab="vacations"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 4h2v6l4 2-1 2-5-3z'/%3E%3C/svg%3E"); }
+  .tabs button[data-tab="counters"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M4 3h16v18H4zm3 4v2h10V7zm0 5v2h10v-2zm0 5v2h7v-2z'/%3E%3C/svg%3E"); }
+  .tabs button[data-tab="salary"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M5 2h14v20l-3-2-4 2-4-2-3 2zm3 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z'/%3E%3C/svg%3E"); }
+  .tabs button[data-tab="settings"] { --spm-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='m10 2-.5 2-2 1-2-.8-2 3 1.6 1.5v2.5L3.5 13l2 3 2-.7 2 1L10 18h4l.5-1.7 2-1 2 .7 2-3-1.6-1.8V9l1.6-1.5-2-3-2 .8-2-1L14 2zm2 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'/%3E%3C/svg%3E"); }
+  .tabs button.active { background:#e6f0ff; color:#174e98; border:0; }
+  .tabs button:focus-visible { outline-offset:-2px; }
+  .hero { display:flex; flex-wrap:wrap; align-items:flex-start; gap:9px; margin-bottom:13px; }
+  .hero h2 { font-size:20px; line-height:1.2; }
+  .hero .muted { font-size:11.5px; line-height:1.4; }
+  .hero > .yearSelect { width:96px; flex:0 0 96px; margin-left:auto; }
+  .hero > .toolbar { width:100%; justify-content:space-between; }
+  .hero > .toolbar .yearSelect { flex:1; min-width:80px; }
+  .hero > .toolbar #salaryMonth { flex:1; min-width:115px; }
+  .hero > .toolbar #printSalary { width:100%; }
+  .cards { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 12px; }
+  .card,.surface { padding:13px; border-radius:12px; min-width:0; }
+  .card small { font-size:11px; margin-bottom:5px; min-height:28px; }
+  .card strong { font-size:clamp(18px,5.3vw,24px); overflow-wrap:anywhere; }
+  .card em { font-size:10px; line-height:1.3; }
+  .columns { display:grid; grid-template-columns:minmax(0,1fr); gap:0; }
+  .surface h3 { font-size:16px; }
+  .surface h4 { line-height:1.35; }
+  .fields { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .field,.field.wide { grid-column:1/-1; min-width:0; }
+  input, select, textarea { font-size:16px; max-width:100%; min-height:44px; }
+  input[type="checkbox"],input[type="radio"] { min-height:initial; width:auto; }
+  label { font-size:12px; line-height:1.35; }
+  .toolbar { gap:8px; }
+  .btn { min-height:42px; padding:10px 12px; }
+  .toolbar .btn { max-width:100%; }
+  .settingbox { padding:11px; margin:11px 0; }
+  .tworow { align-items:stretch; }
+  .tworow>.field { min-width:min(100%,175px); flex:1 1 100%; }
+  .row { align-items:flex-start; min-width:0; font-size:12px; gap:8px; }
+  .row > :first-child { min-width:0; overflow-wrap:anywhere; }
+  .row b,.row strong { white-space:normal; overflow-wrap:anywhere; flex:0 0 auto; max-width:46%; text-align:right; }
+  .entry { align-items:flex-start; flex-wrap:wrap; gap:8px; overflow-wrap:anywhere; }
+  .entry > * { min-width:0; max-width:100%; }
+  .salary-paper { padding:4px; border:0; }
+  #salaryRows .row { gap:8px; }
+  #salaryRows .row b { font-variant-numeric:tabular-nums; }
+  .info { margin:10px 0; font-size:11.5px; }
+  .calendar-head { gap:3px; margin:8px 0 5px; font-size:10px; }
+  .calendar { gap:3px; }
+  .day {
+    min-width:0; min-height:70px; padding:4px 2px;
+    border-radius:6px; gap:3px;
+    justify-content:flex-start;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .day .num { font-size:12px; margin-left:2px; }
+  .day .time { font-size:9px; letter-spacing:-.1px; line-height:1.2; width:100%; word-break:break-word; }
+  .day .tag { max-width:100%; font-size:8px; line-height:1.2; padding:2px; overflow-wrap:anywhere; }
+  .day .mini,.day .holiday { font-size:8px; line-height:1.15; overflow-wrap:anywhere; }
+  #planning > .hero > .toolbar { justify-content:center; gap:9px; }
+  #planning > .hero #monthTitle { min-width:132px; text-align:center; font-size:15px; }
+  #planning > .hero .btn.small { font-size:18px; padding:7px 16px; min-width:48px; min-height:42px; }
+  #spmCloudBar { bottom:calc(78px + env(safe-area-inset-bottom,0px)) !important; right:9px!important; left:9px; max-width:calc(100% - 18px); display:flex; align-items:center; justify-content:space-between; gap:6px; padding:7px 9px!important; font-size:11px!important; }
+  #spmCloudBar button { padding:7px 9px!important; white-space:nowrap; }
+  #spmCloudModal { padding:12px!important; }
+  #spmCloudModal .cloudCard { max-height:calc(100dvh - 24px); overflow:auto; padding:17px!important; }
+  footer { font-size:10px; }
+}
+@media screen and (max-width: 365px) {
+  .layout { padding-left:6px; padding-right:6px; }
+  .tabs button { font-size:8px; }
+  .tabs button::before { width:19px; height:19px; }
+  .calendar { gap:2px; }
+  .day { padding:3px 1px; }
+  .day .num { font-size:11px; }
+  .day .time { font-size:8px; }
+  .day .tag { font-size:7px; }
+  .cards { gap:6px; }
+  .card { padding:9px; }
+}
+@media screen and (min-width:741px) and (max-width:900px) {
+  .fields { gap:10px; }
+  .day { min-height:75px; }
+}
+@media print {
+  #spmCloudBar,#spmCloudModal,.tabs { display:none!important; }
+  body { padding-bottom:0!important; }
+}
