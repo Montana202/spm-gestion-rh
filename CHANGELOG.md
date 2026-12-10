@@ -6,6 +6,15 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [0.5.16] — 11 décembre 2026
+
+### Paramètres salariaux — valeurs initiales
+- Classe **H** et annuité **0** sélectionnées par défaut lorsqu'aucune classe ou annuité n'a été enregistrée pour l'année.
+- Champs **CAP mensuelle**, **rappel CAP** et **rappel CAP par mois** initialement vides lorsqu'aucune valeur n'a été définie. La saisie explicite de zéro reste possible.
+- Les valeurs CAP déjà enregistrées dans les paramètres personnels sont conservées.
+- Lorsqu'un champ CAP est laissé vide, aucun montant n'est déduit par défaut dans la simulation salariale.
+- Aucun changement des données existantes ni de Firebase.
+
 ## [0.5.15] — 11 décembre 2026
 
 ### Ajouté — Allocations municipales pour enfants
