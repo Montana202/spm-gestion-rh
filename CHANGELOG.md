@@ -9,7 +9,7 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 ## [0.5.15] — 11 décembre 2026
 
 ### Ajouté — Allocations municipales pour enfants
-- Dans **Paramètres → Salaire et déductions**, nouvelle rubrique permettant d'ajouter ou de retirer des enfants, avec date de naissance, repère facultatif, situation à charge et dates de formation.
+- Dans **Paramètres → Salaire et déductions**, nouvelle rubrique permettant d'ajouter, de modifier ou de retirer des enfants, avec date de naissance, repère facultatif, situation à charge et dates de formation.
 - Calcul mensuel indicatif de l'allocation **complémentaire municipale** selon l'art. 3 du règlement LC 21 152.8 : 100 CHF par enfant de moins de 18 ans (150 CHF à partir du troisième) ou 125 CHF pour un enfant de 16 à 25 ans en formation (175 CHF à partir du troisième).
 - Montant séparé dans la **fiche de salaire**, avec total estimé après ajout de l'allocation. Les allocations cantonales ne sont pas calculées.
 - Prise en compte des enfants dans la sauvegarde JSON et la synchronisation Firebase.
