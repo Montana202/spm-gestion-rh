@@ -1,0 +1,185 @@
+# Journal des modifications — SPM Gestion RH
+
+Historique des versions de **SPM Gestion RH**, application de gestion personnelle des horaires, des congés, des heures supplémentaires et des simulations salariales.
+
+> **Portée de l'historique :** les versions jusqu'à **0.5.3** ont été développées et transmises sous forme d'archives avant la mise en place du dépôt GitHub. Leur historique ci-dessous est reconstitué à partir des versions de travail et de nos échanges ; il ne correspond pas à des commits GitHub individuels. Les versions **0.5.4 à 0.5.9** sont documentées par les commits du dépôt. Les dates exactes de publication des anciennes archives ne sont pas renseignées ici.
+>
+> **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
+
+## [0.5.9] — 10 décembre 2026
+
+### Modifié
+- Séparation du parcours **Se connecter** et du parcours **Créer un compte**.
+- Le bouton « Créer un compte » ouvre désormais un formulaire spécifique avec adresse e-mail et mot de passe, validé par **« Créer »**.
+- Ajout d'un bouton pour revenir à l'écran de connexion.
+
+### Inchangé
+- Comptes Firebase existants, données RH et synchronisation entre appareils.
+
+## [0.5.8] — 10 décembre 2026
+
+### Ajouté
+- Vérification des mises à jour depuis **Paramètres**.
+- Contrôle de version au retour dans l'application et option de rechargement de la version publiée.
+- Actualisation du cache de la PWA.
+
+### Limite connue
+- Une PWA iOS déjà bloquée sur une ancienne version peut encore nécessiter une réinstallation après sauvegarde et vérification de la synchronisation.
+
+## [0.5.7] — 10 décembre 2026
+
+### Corrigé
+- Débordement des champs **heure** et **date** sur iPhone/Safari par un ajustement de largeur mesuré à l'affichage.
+- Réévaluation des champs lors des changements d'onglet et de taille d'écran.
+- Renouvellement du cache hors connexion.
+
+## [0.5.6] — 10 décembre 2026
+
+### Corrigé
+- Première correction CSS des largeurs des champs horaires et calendaires sur mobile.
+- Limitation des dimensions des conteneurs et éléments de formulaire.
+
+### Limite connue
+- Ce correctif CSS seul n'a pas suffi sur certains écrans iPhone ; correction complétée en **0.5.7**.
+
+## [0.5.5] — 10 décembre 2026
+
+### Ajouté / amélioré
+- Interface adaptée aux écrans de téléphone.
+- Navigation fixe en bas de l'écran avec six rubriques.
+- Formulaires sur une colonne et zones tactiles agrandies.
+- Calendrier, indicateurs, décomptes et fiches de salaire plus lisibles sur petit écran.
+- Feuille de styles mobile intégrée au cache PWA.
+
+## [0.5.4] — 10 décembre 2026
+
+### Ajouté
+- Publication de la version avec **comptes individuels Firebase** sur GitHub Pages.
+- Configuration Firebase Web, connexion par e-mail/mot de passe et stockage séparé par utilisateur dans Firestore.
+- Synchronisation des données RH entre appareils et conservation d'une copie locale.
+- Gestion initiale des conflits de modification et possibilité de reprendre des données locales existantes.
+- Icône PWA et mise à jour du manifeste et du cache hors connexion.
+
+### Vérifié
+- L'utilisateur a confirmé un test réussi de synchronisation entre **PC et iPhone**.
+
+### Vigilance
+- Les règles Firestore doivent rester limitées aux données de l'utilisateur authentifié.
+- La résolution des conflits, les scénarios hors ligne et l'isolation de deux comptes distincts nécessitent une validation plus complète avant diffusion à grande échelle.
+
+## [0.5.3] — Prototype préparatoire, avant publication GitHub
+
+### Ajouté
+- Première architecture de comptes personnels et synchronisation cloud.
+- Écrans de connexion et préparation de l'importation des sauvegardes locales.
+- Fichiers de configuration Firebase et règles Firestore accompagnant le prototype.
+
+### État
+- Prototype fourni **à configurer** ; synchronisation non encore active lors de la livraison initiale.
+
+## [0.5.2] — Version préparatoire
+
+### Modifié
+- Suppression de six passages explicatifs signalés sur des captures d'écran.
+- Nettoyage de l'interface sans modification intentionnelle des calculs.
+- Actualisation de la version PWA iPhone.
+
+## [0.5.1] — Version préparatoire
+
+### Corrigé
+- Application du **renchérissement supplémentaire (%)** au traitement de base, issu de la grille ou saisi manuellement.
+- Prise en compte du traitement revalorisé pour le 13e salaire et des indemnités indexables.
+- Maintien de l'exclusion de l'indemnité d'uniforme de ce renchérissement.
+
+## [0.5.0] — Version préparatoire
+
+### Modifié
+- Suppression du bloc « Rapprochement avec Module Planning » après les contrôles de calcul.
+- Distinction entre solde du décompte de l'exercice et solde de l'année précédente utilisable pendant l'année en cours, sans second report.
+- Fusion des congés syndicaux entiers et partiels en **« Congés syndicaux pris »**, exprimés en jours abrégés **j**.
+- Simplification des intitulés des compteurs et des types de récupération.
+- Suppression de lignes superflues dans le décompte.
+- Présentation des CA reportés en jours.
+
+### Ajouté
+- Possibilité de saisir manuellement le **traitement de base**, indépendamment de la grille salariale disponible.
+
+## [0.4.9] — Version préparatoire
+
+### Ajouté / modifié
+- Rotation des week-ends configurable après un changement de groupe en cours d'année.
+- Simplification des libellés des paramètres, des compteurs et des choix de majoration HS (« Oui » / « Non »).
+- Dates de la rubrique Vacances initialisées au 1er janvier de l'année sélectionnée.
+- Harmonisation du terme « Solde CA de l'année précédente ».
+- Total des congés syndicaux exprimé en jours.
+
+### Corrigé
+- Règles d'affichage à l'impression de la fiche de salaire, à l'origine d'une page blanche.
+
+## [0.4.8] — Version préparatoire
+
+### Corrigé
+- Une **récupération d'HS** ne diminue plus les heures ordinaires comptabilisées.
+- Les récupérations sont débitées du compteur concerné, séparément du décompte des services.
+- Ajustement des journées de récupération entière et partielle.
+
+### Contrôle
+- Rapprochement de la sauvegarde 2026 avec les **1 808 heures** du décompte professionnel, sous réserve de l'origine des heures récupérées.
+
+## [0.4.7] — Version préparatoire
+
+### Ajouté
+- Séparation du solde annuel de l'exercice, du solde reporté de l'année précédente et des reprises correspondantes.
+- Tableau temporaire de rapprochement avec Module Planning pour analyser les écarts d'heures.
+
+## [0.4.6] — Version préparatoire
+
+### Modifié
+- **1er mai** désigné comme jour chômé, comptabilisé selon les règles d'un service ordinaire.
+- Type et majoration des HS visibles dans le planning.
+- Toutes les heures d'un service commençant le **31 décembre** rattachées à l'année de début, même si le service se termine le 1er janvier.
+
+## [0.4.5] — Version préparatoire
+
+### Ajouté / corrigé
+- Possibilité de cumuler deux demi-CA sur une journée, l'un de l'année en cours et l'autre du solde de l'année précédente.
+- Plages « Première moitié du service » et « Deuxième moitié du service ».
+- Affichage explicite de l'origine des CA reportés dans le planning et correction d'un libellé « undefined ».
+- Choix de la majoration et note pour les HS distinctes.
+- Imputation des CA reportés à leur exercice d'origine.
+- Regroupement des demi-CA avec les CA entiers dans les totaux.
+- Suppression du bloc « Opération ponctuelle » et de la comparaison avec la fiche réelle.
+
+## [0.4.4] — Version préparatoire
+
+### Modifié
+- Début de l'application fixé à **2026** ; année 2025 retirée de la navigation.
+- Suppression de l'importation de la grille salariale et du sélecteur de mode de calcul.
+- Calcul du traitement à partir de la **classe** et de l'**annuité** pour les grilles déjà intégrées.
+- Absence de grille future explicitement indiquée plutôt que supposée.
+
+## [0.4.3 et versions antérieures] — Premiers prototypes
+
+### Principales fonctionnalités construites progressivement
+- Tournus automatique sur trois semaines et groupes de service.
+- Planning mensuel avec ajustements manuels, horaires planifiés/effectués et absences.
+- Gestion des CA entiers et partiels, jours fériés et congés syndicaux.
+- Gestion séparée des HS, majorations et récupérations.
+- Décompte annuel, reports et indicateurs du tableau de bord.
+- Simulations mensuelles de salaire, 13e traitement, indemnités horaires et déductions.
+- Paramètres personnels par année et export/import JSON.
+- Améliorations successives de performance du planning et des décomptes.
+
+Les changements de chaque microversion antérieure à **0.4.4** ne sont pas tous suffisamment documentés pour être attribués individuellement sans risque d'erreur.
+
+---
+
+## Notes techniques
+
+- **Hébergement :** GitHub Pages.
+- **Comptes et synchronisation :** Firebase Authentication et Cloud Firestore.
+- **Hors ligne :** service worker et stockage local, avec limites selon les conditions de connexion.
+- **Confidentialité :** ne jamais publier de sauvegarde JSON personnelle ni de clé privée sur le dépôt public.
+- **Statut :** prototype indépendant de la Ville de Genève ; les décomptes et fiches de salaire restent indicatifs.
+
+Ce journal suit les versions fonctionnelles de l'application. Les commits intermédiaires peuvent être consultés dans l'[historique GitHub](https://github.com/Montana202/spm-gestion-rh/commits/main/).
