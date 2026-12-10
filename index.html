@@ -292,6 +292,7 @@ el('capMonth').onchange=()=>settingsUI();el('saveCapMonth').onclick=()=>{let m=N
 // Additional validation for the first 2025-2026 holiday tables and the statutory 2027 official table.
 
 
+let childEditingId=null;
 /* Allocations municipales pour enfants (LC 21 152.8, art. 3).
    Ceci est une simulation mensuelle, distincte des allocations cantonales.
    Aucune prétention à la validation RH ou aux règles de prorata. */
@@ -326,11 +327,23 @@ function renderChildren(){
    '<div class="entry"><div><b>'+esc(c.label||('Enfant '+(i+1)))+'</b><small>Né(e) le '+esc(c.birth||'')+
    (c.studies?' · Formation du '+esc(c.studyStart||'')+(c.studyEnd?' au '+esc(c.studyEnd):' (en cours)'):'')+
    (c.dependent===false?' · Droit non confirmé':'')+
-   '</small></div><button type="button" class="btn danger small" data-child-remove="'+esc(c.id)+'">Supprimer</button></div>'
+   '</small></div><div class="toolbar"><button type="button" class="btn secondary small" data-child-edit="'+esc(c.id)+'">Modifier</button><button type="button" class="btn danger small" data-child-remove="'+esc(c.id)+'">Supprimer</button></div></div>'
  ).join(''):'<p class="mini">Aucun enfant enregistré.</p>';
+ list.querySelectorAll('[data-child-edit]').forEach(button=>button.onclick=()=>{
+   const c=children.find(x=>String(x.id)===button.dataset.childEdit);
+   if(!c)return;
+   childEditingId=String(c.id);
+   el('childBirth').value=c.birth||'';el('childLabel').value=c.label||'';
+   el('childDependent').checked=c.dependent!==false;
+   el('childStudies').checked=!!c.studies;
+   el('childStudyStart').value=c.studyStart||'';el('childStudyEnd').value=c.studyEnd||'';
+   for(const id of ['childStudyStartField','childStudyEndField'])el(id).hidden=!c.studies;
+   el('addChild').textContent='Enregistrer les modifications';
+ });
  list.querySelectorAll('[data-child-remove]').forEach(button=>button.onclick=()=>{
    if(!confirm('Supprimer cet enfant des paramètres et des simulations salariales ?'))return;
    state.children=(state.children||[]).filter(c=>String(c.id)!==button.dataset.childRemove);
+   if(childEditingId===button.dataset.childRemove){childEditingId=null;el('addChild').textContent='Ajouter cet enfant';}
    save();renderChildren();salary();
  });
  const allowance=municipalChildAllowance(state.year,Number(el('salaryMonth').value||1));
@@ -350,9 +363,11 @@ el('addChild').addEventListener('click',()=>{
    alert('Indique le début de formation et vérifie que sa date de fin est postérieure au début.');return;
  }
  if(!Array.isArray(state.children))state.children=[];
- state.children.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
+ const info={id:childEditingId||String(Date.now())+'-'+Math.random().toString(36).slice(2,8),
    birth,label:el('childLabel').value.trim(),dependent:el('childDependent').checked,
-   studies,studyStart:studies?start:'',studyEnd:studies?end:''});
+   studies,studyStart:studies?start:'',studyEnd:studies?end:''};
+ if(childEditingId){const i=state.children.findIndex(c=>String(c.id)===childEditingId);if(i>=0)state.children[i]=info;else state.children.push(info);}else state.children.push(info);
+ childEditingId=null;el('addChild').textContent='Ajouter cet enfant';
  save();
  for(const id of ['childBirth','childLabel','childStudyStart','childStudyEnd'])el(id).value='';
  el('childDependent').checked=true;el('childStudies').checked=false;
