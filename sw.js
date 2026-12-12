@@ -1,16 +1,21 @@
-const CACHE = 'spm-rh-pwa-v0516-salary-defaults-1';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './firebase-config.js', './cloud-sync.js', './mobile.css', './ios-input-fix.js', './app-update.js', './zoom-control.js', './salary-iphone-pdf.js', './icons/icon.svg'];
+'use strict';
+const scope = self.registration.scope;
+const prefix = 'spm-rh-v1-' + scope + '-';
+const cacheName = prefix + 'c884f795d6d5d986';
+const assets = ['index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon.svg','firebase-config.js'].map(a => new URL(a, scope).href);
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
+ event.waitUntil(caches.open(cacheName).then(c => c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))));
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('spm-rh-pwa-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
-  event.respondWith(fetch(request).then(response => {
-    if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(cache => cache.put(request, copy)); }
-    return response;
-  }).catch(() => caches.match(request).then(cached => cached || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
+self.addEventListener('message',e=>{if(e.data==='activate')e.waitUntil(self.skipWaiting())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const url=new URL(event.request.url);
+ if(event.request.method!=='GET'||!url.href.startsWith(scope))return;
+ url.search='';url.hash='';
+ const target=url.href===scope?assets[0]:url.href;
+ if(!assets.includes(target))return;
+ event.respondWith(caches.open(cacheName).then(async c=>(await c.match(target))||fetch(event.request)));
 });

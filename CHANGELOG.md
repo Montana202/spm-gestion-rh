@@ -6,6 +6,22 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.0] — 12 décembre 2026
+
+### Mise à jour depuis la version 0.5.16
+
+- L’application démarre en mode local. Pour retrouver une sauvegarde Firebase, ouvrir **Paramètres → Compte et sauvegardes → Utiliser mon compte** puis choisir **Charger la version distante** après connexion. Vérifier le planning avant tout envoi.
+- Les sauvegardes JSON des versions 0.5.16, 1.0.0 et 1.1.0 peuvent être importées. Si une copie locale 0.5.16 est détectée, elle reste accessible dans le même menu.
+- Les rubriques à valider sont indiquées sur l’accueil. Le profil est commun aux années. Le tournus, les soldes de départ et le salaire dépendent de l’année choisie.
+
+### Planning, soldes et salaire
+
+- Nouvelle navigation sur mobile, configuration avec retour en arrière, indication des champs manquants et saisie numérique des durées.
+- Report automatique ou manuel, y compris négatif. Le travail sur un jour de repos compense le déficit heure pour heure avec les indemnités habituelles. Le rattrapage est plafonné au déficit. Toute durée supplémentaire se saisit séparément.
+- Les congés sur les jours fériés et les ponts reconnus avec service planifié réduisent le décompte annuel sans toucher aux CA. Les demi-journées correspondent aux deux moitiés du service.
+- Les membres du comité du syndicat disposent d’un compteur de cinq jours par an.
+- Progression annuelle de l’annuité jusqu’au dernier échelon. La dernière grille disponible est indiquée lorsqu’elle sert à estimer un salaire d’une année ultérieure. Sans enfant enregistré, la fiche de salaire omet les allocations pour enfants.
+
 ## [0.5.16] — 11 décembre 2026
 
 ### Paramètres salariaux — valeurs initiales

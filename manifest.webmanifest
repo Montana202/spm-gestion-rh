@@ -1,19 +1,17 @@
 {
-  "name": "SPM Gestion RH",
-  "short_name": "SPM RH",
-  "description": "Planning et décompte RH personnel (prototype)",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#f3f6fa",
-  "theme_color": "#101e36",
-  "lang": "fr-CH",
-  "icons": [
-    {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+ "id":"./index.html",
+ "name":"SPM Gestion RH",
+ "short_name":"SPM RH",
+ "description":"Planning et décompte individuel des heures, congés et rémunérations.",
+ "start_url":"./index.html",
+ "scope":"./",
+ "display":"standalone",
+ "background_color":"#f4f6fb",
+ "theme_color":"#172a55",
+ "lang":"fr-CH",
+ "icons":[
+  {"src":"./icons/icon-192.png","sizes":"192x192","type":"image/png"},
+  {"src":"./icons/icon-512.png","sizes":"512x512","type":"image/png"},
+  {"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+ ]
 }
