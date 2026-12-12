@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.3] — 13 décembre 2026
+
+- Firebase conserve la connexion dans le même navigateur sur cet appareil. **Se déconnecter** met fin à la session et garde la copie locale.
+- À l’ouverture, la synchronisation reprend si elle était active pour le même compte. L’application vérifie d’abord la version distante. En cas de modifications concurrentes, elle conserve la copie locale et attend ton choix. Les pauses et les conflits sont mémorisés.
+- Dans **Compte et sauvegardes**, **Reprendre la synchronisation** apparaît au-dessus de **Charger la version distante** quand la reprise est possible.
+- Après la mise à jour d’une ancienne version, il peut être nécessaire de se reconnecter et de reprendre la synchronisation une première fois. Les anciennes versions ne mémorisaient pas le choix de synchronisation.
+
 ## [1.2.2] — 13 décembre 2026
 
 - **Compte et sauvegardes** donne directement accès à « Créer un compte ». Le formulaire d’inscription est distinct de la connexion. Les erreurs de saisie apparaissent sous les champs, sans défilement vers le bas de la page.
