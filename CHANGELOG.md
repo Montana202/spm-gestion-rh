@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.2] — 13 décembre 2026
+
+- **Compte et sauvegardes** donne directement accès à « Créer un compte ». Le formulaire d’inscription est distinct de la connexion. Les erreurs de saisie apparaissent sous les champs, sans défilement vers le bas de la page.
+- Les quatre icônes de **Mes soldes** restent visibles sur petit écran. Sur l’accueil, seul **Détails** ouvre l’onglet Soldes depuis cet encadré. Le sélecteur d’année reste indépendant.
+- Le dernier groupe et la rotation des week-ends se poursuivent d’une année à l’autre. La configuration ignore l’étape Tournus lorsqu’elle est déjà renseignée pour une année précédente. **Paramètres → Tournus** et **Changements de groupe** restent disponibles.
+- Pour les tournus reconduits de 2026, les week-ends de semaine 1 passent à l’alternance **1 matin / 1 nuit** dès 2027. Le premier alterne avec le dernier du cycle précédent. Les affectations déjà enregistrées pour une année ou une date précise gardent la priorité.
+
 ## [1.2.1] — 13 décembre 2026
 
 - Dans **Soldes de départ**, le solde HS doit être positif ou nul. Seul le solde du décompte des heures conserve le bouton ±. Les boutons de conversion entre heures et minutes ont été retirés.
