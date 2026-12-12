@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.1] — 13 décembre 2026
+
+- Dans **Soldes de départ**, le solde HS doit être positif ou nul. Seul le solde du décompte des heures conserve le bouton ±. Les boutons de conversion entre heures et minutes ont été retirés.
+- Les reprises, les changements de solde et les suppressions de crédits qui feraient passer les HS sous zéro sont bloqués. Les anciennes valeurs négatives restent consultables pour correction.
+- **CAP et rappels** devient la cinquième étape de la configuration annuelle. Les montants sont facultatifs. Les rappels de février à novembre peuvent être adaptés mois par mois. Les montants déjà saisis sont conservés.
+
 ## [1.2.0] — 12 décembre 2026
 
 ### Mise à jour depuis la version 0.5.16
