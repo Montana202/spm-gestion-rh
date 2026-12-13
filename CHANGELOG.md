@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.2] — 13 décembre 2026 · Développement
+
+- Le site privé dispose de son propre projet Firebase. Les comptes de test et les sauvegardes synchronisées sont indépendants de la production. La base Firestore de test est à Zurich.
+- Chaque compte de test peut lire et mettre à jour son propre document. Une modification concurrente suspend la synchronisation.
+- Le formulaire rappelle d’utiliser un compte distinct. La préversion contrôle l’adresse du site, le projet et la clé Web avant de contacter Firebase. Les essais locaux conservent leur propre cache et leurs émulateurs.
+
 ## [1.2.4-dev.1] — 13 décembre 2026 · Développement
 
 - Une adresse privée accueille la version de test issue de `develop`. Un bandeau TEST la distingue de l’application de production.

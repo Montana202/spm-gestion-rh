@@ -2,18 +2,64 @@
 const {strict:assert}=require('node:assert');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const {core,config,demo}=require('./source.cjs');
-const mk=new Function('window','location','localStorage','navigator',"'use strict';const PORTABLE=false;\n"+core+`
+const mk=new Function('window','location','localStorage','navigator','firebase',"'use strict';const PORTABLE=false;\n"+core+`
  const $=()=>null;
  boot();
  return {KEY,OLDKEY,RECOVERY,ACCOUNT_PREF,cloudPanel,cloud,restoreSession,firebaseTarget,authInit,
-  data,validate,storeDB,stash,storageOK};
+  data,validate,storeDB,stash,storageOK,remoteRead};
 `);
 const prod='spm-rh-1-local';
 const memory=new Map([[prod,'inaccessible'],[prod+'-account','ancienne session'],[prod+'-avant-import','copie'],['spm-gestion-rh-v04','ancien planning']]);
 const orig=new Map(memory);
 const storage={getItem(k){assert.ok(!orig.has(k));return memory.get(k)??null},setItem(k,v){assert.ok(!orig.has(k));memory.set(k,v)},removeItem(k){assert.ok(!orig.has(k));memory.delete(k)}};
-function start(origin,selected=config(origin)){
- return mk({SPM_TEST_FIREBASE:selected,SPM_FIREBASE_CONFIG:{projectId:'interdit'}},{origin,protocol:new URL(origin).protocol},storage,{onLine:true});
+function start(origin,selected=config(origin),firebase){
+ return mk({firebase,SPM_TEST_FIREBASE:selected,SPM_FIREBASE_CONFIG:{projectId:'interdit'}},{origin,protocol:new URL(origin).protocol},storage,{onLine:true},firebase);
+}
+async function testSite(client){
+ const host='https://spm-gestion-rh-dev.stonyatoll8.chatgpt.site';
+ const load=(origin,code=client)=>{
+  const window={};vm.runInNewContext(code,{window,location:{origin}});return window.SPM_TEST_FIREBASE;
+ };
+ const online=process.argv.includes('--online');
+ assert.equal(config(host),null);
+ assert.equal(!!load(host),online,'Le paquet doit correspondre au type de test demandé.');
+ assert.equal(load('http://localhost:5000').projectId,'demo-spm-gestion-rh');
+ const bogus='AIza'+'x'.repeat(35);
+ const settings=load(host,client.replace('__SPM_FIREBASE_DEV_WEB__',bogus));
+ assert.equal(settings.projectId,'spm-gestion-rh-dev');
+ assert.equal(settings.authDomain,'spm-gestion-rh-dev.firebaseapp.com');
+ for(const origin of [host+':444',host+'.invalid',host.replace('https:','http:'),'https://montana202.github.io','https://spm-gestion-rh.web.app']){
+  assert.equal(load(origin),null);
+  assert.equal(start(origin,settings).firebaseTarget(),null);
+ }
+ for(const item of [demo,null,{...settings,appId:'autre'},{...settings,projectId:'spm-gestion-rh'},{...settings,authDomain:'autre.invalid'}]){
+  assert.equal(start(host,item).firebaseTarget(),null);
+ }
+ const bad=start(host,{...settings,apiKey:bogus});
+ await assert.rejects(bad.authInit(),/Clé de test incorrecte/);
+ assert.ok(!bad.cloud.testApp,'Aucune instance Firebase ne doit être créée avec une autre clé.');
+ if(!online)return;
+ const calls=[];
+ const named={options:settings};
+ const auth={async setPersistence(p){assert.equal(p,'LOCAL')},onAuthStateChanged(cb){cb(null)}};
+ const db={collection(k){calls.push(k);return this},doc(k){calls.push(k);return this},async get(){return {exists:false}}};
+ const sdk={
+  initializeApp(opts,name){
+   assert.equal(name,'spm-rh-test');assert.equal(opts.projectId,'spm-gestion-rh-dev');
+   assert.ok(opts.apiKey===settings.apiKey);return named;
+  },
+  auth(app){assert.ok(app===named);return auth},
+  firestore(app){assert.ok(app===named);return db}
+ };
+ sdk.auth.Auth={Persistence:{LOCAL:'LOCAL'}};
+ const web=start(host,settings,sdk);
+ assert.match(web.cloudPanel(),/compte de test distinct/);
+ assert.match(web.cloudPanel(),/Créer un compte/);
+ await web.authInit();
+ web.cloud.user={uid:'test'};
+ assert.equal((await web.remoteRead()).rev,0);
+ assert.deepEqual(calls,['users','test','data','state']);
+ console.log('Site privé OK — projet Dev, SDK simulé, profil, accès au document et rejet des configurations étrangères.');
 }
 (async()=>{
  const site='https://dev.example.invalid';
@@ -45,6 +91,8 @@ function start(origin,selected=config(origin)){
   }),match:k=>files.get(k)};
  }};
  const read=f=>fs.readFileSync(path.join(base,f),'utf8');
+ await testSite(read('firebase-dev.js'));
+ assert.equal(read('sw.js').includes('-local-'),!process.argv.includes('--online'));
  assert.ok(read('index.html').includes('Données fictives uniquement'));
  assert.equal(JSON.parse(read('manifest.webmanifest')).short_name,'SPM RH Test');
  vm.runInNewContext(read('sw.js'),{URL,Request,self,caches});
