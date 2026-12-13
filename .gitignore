@@ -1,0 +1,13 @@
+node_modules/
+.firebase/
+dist-dev/
+firebase-debug*.log
+firestore-debug*.log
+ui-debug*.log
+*-debug.log
+.env
+.env.*
+*.local.json
+*.pem
+*serviceAccount*.json
+*adminsdk*.json
