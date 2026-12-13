@@ -636,3 +636,25 @@ console.log('Tests SPM OK — horaires, HS, reprises, CA, changements d’année
  console.log('1.2.2 • Priorité des changements datés et protection des soldes futurs vérifiées.');
  resetTest();
 }
+
+// 1.2.4-dev.3 : le signe transitoire n'efface pas le report automatique.
+{
+ const before=reportExplanation(2027,'');
+ test.equal(reportExplanation(2027,'-'),before);
+ test.equal(reportExplanation(2027,'−'),before);
+ test.match(before,/Pour un solde négatif, utilise la touche ±\./);
+ test.match(reportExplanation(2027,'-2,5'),/Report saisi/);
+ test.doesNotMatch(reportExplanation(2027,'invalide'),/Indique le solde en heures/);
+ test.doesNotMatch(prefPanel('balances'),/Pour 2 h 30, saisis 2,5\./);
+ const fixture=blank();
+ fixture.yearPay[2026]={baseMode:'manual',base:8822.65,thirteen:100};
+ const eng=createEngine(validate(fixture));
+ for(const m of [6,12]){
+  const p=eng.salaryCalc(2026,m);
+  test.equal(p.thirteen,4411.35);
+  test.equal(p.brut,p.base+p.nuisance+p.premium+p.thirteen);
+  test.equal(p.avs,Math.round(p.brut*.053*20)/20);
+ }
+ test.equal(eng.salaryCalc(2026,5).thirteen,0);
+ console.log('1.2.4-dev.3 • Report transitoire et arrondi du 13e salaire OK.');
+}

@@ -19,7 +19,19 @@ function compare(db){
   deep.deepEqual(en.summary(y),old.summary(y),y+' annual');
   yearsTested++;
   for(let m=1;m<=12;m++){
-   deep.deepEqual(en.salaryCalc(y,m),old.salaryCalc(y,m),y+'/'+m+' pay');
+   // Le moteur historique est conservé : seule la différence voulue sur le 13e
+   // est corrigée dans le résultat attendu, puis les retenues sont recalculées.
+   const expected=old.salaryCalc(y,m);
+   const rounded=Math.round((expected.thirteen+Number.EPSILON)*20)/20;
+   if(rounded!==expected.thirteen){
+    expected.thirteen=rounded;
+    expected.brut=expected.base+expected.nuisance+expected.premium+rounded;
+    const r=n=>Math.round(n*20)/20;
+    expected.avs=r(expected.brut*.053);expected.ac=r(expected.brut*.011);
+    expected.mat=r(expected.brut*.00029);expected.acc=r(expected.brut*.001);
+    expected.net=expected.brut-expected.avs-expected.ac-expected.mat-expected.acc-expected.cap-expected.recall-1+expected.uniform;
+   }
+   deep.deepEqual(en.salaryCalc(y,m),expected,y+'/'+m+' pay');
    deep.deepEqual(en.municipalChildAllowance(y,m),old.municipalChildAllowance(y,m),y+'/'+m+' children');
    monthsTested++;
   }

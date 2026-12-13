@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.3] — 13 décembre 2026 · Développement
+
+- Soldes de départ : suppression des deux textes d’aide redondants. Le bloc de report automatique reste visible pendant la saisie du signe négatif seul ; il précise comment utiliser la touche ±.
+- Paie : chaque moitié du 13ᵉ salaire est arrondie au multiple de 0,05 CHF le plus proche avant le calcul du brut, des retenues et du net.
+- Mobile : barre des cinq onglets réduite de 15 px hors zone de sécurité, avec des cibles tactiles de 46 px et les icônes conservées. Les marges du contenu et des notifications sont ajustées.
+- Tests : cas du signe négatif en cours de saisie et arrondi du 13ᵉ salaire, avec comparaison de référence corrigée uniquement pour l'arrondi voulu.
+
 ## [1.2.4-dev.2] — 13 décembre 2026 · Développement
 
 - Le site privé dispose de son propre projet Firebase. Les comptes de test et les sauvegardes synchronisées sont indépendants de la production. La base Firestore de test est à Zurich.
