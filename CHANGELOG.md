@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.4] — 13 décembre 2026 · Développement
+
+- Configuration Firebase Hosting du projet de test uniquement : publication de dist-dev après les contrôles de préparation et de non-régression.
+- Autorisation des deux origines Firebase Hosting du projet spm-gestion-rh-dev, en complément du site privé existant. Aucun accès Firebase de production.
+- GitHub Actions déclenché exclusivement sur les commits de develop ; pas de publication de pull requests ni de main. Clé Web de test fournie par un secret GitHub et vérifiée par empreinte.
+- Le site Firebase Hosting est accessible publiquement ; il est destiné exclusivement aux données fictives, avec authentification et règles Firestore de test pour les données synchronisées.
+
 ## [1.2.4-dev.3] — 13 décembre 2026 · Développement
 
 - Soldes de départ : suppression des deux textes d’aide redondants. Le bloc de report automatique reste visible pendant la saisie du signe négatif seul ; il précise comment utiliser la touche ±.

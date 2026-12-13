@@ -46,7 +46,17 @@ python3 -m http.server 5000 --bind 127.0.0.1 --directory dist-dev
 
 Ouvrir [le test local](http://127.0.0.1:5000/) et utiliser un compte fictif. Seules les origines de boucle locale sur le port 5000 déclenchent les émulateurs. L’authentification utilise le port 9099 et Firestore le port 8080. Fermer les deux processus après usage.
 
-## Publier la préversion
+## Déploiement automatique sur Firebase Hosting
+
+Le site de test automatique est `https://spm-gestion-rh-dev.web.app` (également accessible sur `https://spm-gestion-rh-dev.firebaseapp.com`). Contrairement au site privé ChatGPT, les fichiers statiques Firebase Hosting sont publics. Aucun jeu de données réel, compte de production ni secret administratif ne doit figurer dans le paquet. L'authentification et les règles Firestore du projet de test protègent les documents synchronisés, pas l'accès au site lui-même.
+
+Le workflow `.github/workflows/firebase-hosting-develop.yml` s'exécute sur les pushs de `develop` exclusivement et publie uniquement `dist-dev/` dans le projet et le site `spm-gestion-rh-dev`, canal live de test, après réussite des contrôles. Ne pas activer de workflow de déploiement sur les pull requests. Les deux secrets GitHub requis sont :
+- `FIREBASE_DEV_WEB_API_KEY` : uniquement le champ apiKey du SDK Web de l'application de test, dont l'empreinte est vérifiée lors de la construction.
+- `FIREBASE_SERVICE_ACCOUNT_SPM_GESTION_RH_DEV` : le compte de service Hosting du projet de test, créé par l'intégration Firebase CLI.
+
+Aucun secret ne doit être copié dans le dépôt ou les journaux. Ne pas fusionner le workflow ni la configuration Hosting de test dans main. Vérifier les domaines autorisés d'Authentication dans le projet de test et les résultats du workflow avant de considérer la préversion publiée.
+
+## Publier la préversion sur le site privé existant
 
 Vérifier la présence du bandeau TEST, les réglages sur mobile, la création d’un profil fictif, la réouverture du planning et la restauration d’une sauvegarde d’essai. Contrôler que le cache de test ne supprime aucun autre cache.
 
@@ -63,7 +73,7 @@ node tests/run.cjs --online
 
 La construction vérifie l’empreinte de la clé attendue. En cas de remplacement de la clé du projet de test, vérifier son origine et mettre à jour `DEV_WEB_KEY_HASH` (SHA-256 de la valeur sans saut de ligne) dans le cadre d’une nouvelle version. Sans `--online`, la construction produit le paquet local sans connexion au projet en ligne.
 
-Après validation des tests, publier uniquement `dist-dev/` issu du commit vérifié sur le site privé dédié. La publication est manuelle. Vérifier la version et l’accès après chaque livraison. Le fichier `firebase-config.js` reste réservé à la production et est exclu du paquet. Le domaine de développement est le seul autorisé par la préversion à utiliser le projet de test en ligne.
+Après validation des tests, publier uniquement `dist-dev/` issu du commit vérifié sur le site privé dédié. La publication est manuelle. Vérifier la version et l’accès après chaque livraison. Le fichier `firebase-config.js` reste réservé à la production et est exclu du paquet. Les seules origines autorisées par la préversion à utiliser le projet de test en ligne sont le site privé existant et les deux domaines Firebase Hosting du projet de test.
 
 ## Passage à la production
 

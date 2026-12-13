@@ -2,9 +2,9 @@
 // Fichier client réservé à develop. Aucun repli sur la configuration de production.
 (() => {
   const local = ['http://localhost:5000', 'http://127.0.0.1:5000'].includes(location.origin);
-  // Seul le paquet du site privé reçoit l'identifiant client du SDK Web.
+  // Seul le paquet en ligne du projet de test reçoit l'identifiant client du SDK Web.
   const webKey = '__SPM_FIREBASE_DEV_WEB__';
-  const hosted = location.origin === 'https://spm-gestion-rh-dev.stonyatoll8.chatgpt.site'
+  const hosted = ['https://spm-gestion-rh-dev.stonyatoll8.chatgpt.site','https://spm-gestion-rh-dev.web.app','https://spm-gestion-rh-dev.firebaseapp.com'].includes(location.origin)
     && /^AIza[\w-]{35}$/.test(webKey);
   const app = local ? {
     projectId: 'demo-spm-gestion-rh',

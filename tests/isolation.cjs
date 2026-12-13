@@ -15,8 +15,7 @@ const storage={getItem(k){assert.ok(!orig.has(k));return memory.get(k)??null},se
 function start(origin,selected=config(origin),firebase){
  return mk({firebase,SPM_TEST_FIREBASE:selected,SPM_FIREBASE_CONFIG:{projectId:'interdit'}},{origin,protocol:new URL(origin).protocol},storage,{onLine:true},firebase);
 }
-async function testSite(client){
- const host='https://spm-gestion-rh-dev.stonyatoll8.chatgpt.site';
+async function testSite(client,host){
  const load=(origin,code=client)=>{
   const window={};vm.runInNewContext(code,{window,location:{origin}});return window.SPM_TEST_FIREBASE;
  };
@@ -59,7 +58,7 @@ async function testSite(client){
  web.cloud.user={uid:'test'};
  assert.equal((await web.remoteRead()).rev,0);
  assert.deepEqual(calls,['users','test','data','state']);
- console.log('Site privé OK — projet Dev, SDK simulé, profil, accès au document et rejet des configurations étrangères.');
+ console.log('Hébergement de test OK — projet Dev, SDK simulé, profil, accès au document et rejet des configurations étrangères.');
 }
 (async()=>{
  const site='https://dev.example.invalid';
@@ -91,7 +90,7 @@ async function testSite(client){
   }),match:k=>files.get(k)};
  }};
  const read=f=>fs.readFileSync(path.join(base,f),'utf8');
- await testSite(read('firebase-dev.js'));
+ for(const host of ['https://spm-gestion-rh-dev.stonyatoll8.chatgpt.site','https://spm-gestion-rh-dev.web.app','https://spm-gestion-rh-dev.firebaseapp.com']) await testSite(read('firebase-dev.js'),host);
  assert.equal(read('sw.js').includes('-local-'),!process.argv.includes('--online'));
  assert.ok(read('index.html').includes('Données fictives uniquement'));
  assert.equal(JSON.parse(read('manifest.webmanifest')).short_name,'SPM RH Test');
