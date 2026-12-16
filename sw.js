@@ -1,7 +1,7 @@
 'use strict';
 const scope = self.registration.scope;
 const prefix = 'spm-rh-v1-' + scope + '-';
-const cacheName = prefix + '605f955a3fb4baf0';
+const cacheName = prefix + '1.2.4-8389e1f9671228fb';
 const assets = ['index.html','manifest.webmanifest','icons/icon-180.png','icons/icon-192.png','icons/icon-512.png','icons/icon.svg','firebase-config.js'].map(a => new URL(a, scope).href);
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(cacheName).then(c => c.addAll(assets.map(a=>new Request(a,{cache:'reload'})))));

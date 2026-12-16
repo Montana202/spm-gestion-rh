@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4] — 16 décembre 2026
+
+- Sur téléphone, les cinq onglets s’ouvrent immédiatement. L’en-tête reste visible en portrait et défile avec la page en paysage.
+- Dans le planning, le volet d’un jour bloque le défilement de l’arrière-plan. L’année se sélectionne dans l’en-tête et les horaires se saisissent par quarts d’heure. Les minutes déjà enregistrées conservent leur précision.
+- La rubrique Salaire affiche la projection annuelle brute et nette. Chaque moitié du 13ᵉ salaire est arrondie à 0,05 CHF.
+- Les libellés de récupération et la saisie des reports négatifs ont été clarifiés. La saisie « Absence maladie / accident » précise la limite du calcul pour les absences de longue durée.
+
 ## [1.2.3] — 13 décembre 2026
 
 - Firebase conserve la connexion dans le même navigateur sur cet appareil. **Se déconnecter** met fin à la session et garde la copie locale.
