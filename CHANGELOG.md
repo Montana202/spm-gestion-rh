@@ -6,6 +6,11 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.3.0-dev.4] — Développement
+
+- Graphique des indemnités : bouton « Ce mois-ci » pour retrouver et sélectionner le mois calendaire actuel (heure de Genève), sans changer l’année du reste du tableau de bord.
+- Défilement horizontal conservé. Tests de retour au mois actuel, y compris depuis une autre année ; calculs et données RH inchangés.
+
 ## [1.3.0-dev.3] — Développement
 
 - Graphique des indemnités : défilement horizontal natif avec inertie au doigt et au pavé tactile, glisser à la souris, accès clavier ; suppression des flèches.
