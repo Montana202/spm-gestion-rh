@@ -6,6 +6,11 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.14] — Développement · retour à la version 1.2.4
+
+- À la demande de l'utilisateur, rétablissement intégral de l'interface et des fonctionnalités de 1.2.4-dev.13, correspondant à la version stable 1.2.4 sur main. Retrait des changements expérimentaux 1.3.0-dev.1 à dev.4.
+- Conservation de l'environnement Firebase de développement, du stockage local de test et de l'historique Git. Restauration des tests de la version 1.2.4-dev.13 et renouvellement du cache PWA. Aucun changement sur main.
+
 ## [1.3.0-dev.4] — Développement
 
 - Graphique des indemnités : bouton « Ce mois-ci » pour retrouver et sélectionner le mois calendaire actuel (heure de Genève), sans changer l’année du reste du tableau de bord.
