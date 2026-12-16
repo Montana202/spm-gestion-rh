@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.3.0-dev.2] — Développement
+
+- Graphique des indemnités : six mois visibles, navigation mois par mois vers le passé et le futur (2026–2100), y compris le changement d’année sans modifier le reste de l’accueil.
+- Mois sélectionnable au toucher ou au clavier ; montant principal mis à jour, montants au-dessus des colonnes supprimés. Affichage initial : trois mois précédents, mois actuel et deux mois à venir lorsque disponibles.
+- Projections calculées avec le moteur RH existant ; aucun changement de données, de synchronisation ni de règles de calcul.
+- Tests de navigation, de sélection et de limites ajoutés à la CI.
+
 ## [1.3.0-dev.1] — 16 décembre 2026 · Développement
 
 - Premier essai de modernisation : cartes de soldes, graphique des indemnités projetées par mois de service et fenêtres de saisie.
