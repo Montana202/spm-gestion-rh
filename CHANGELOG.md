@@ -6,6 +6,10 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.13] — 16 décembre 2026 · Développement
+
+- Retour à un affichage immédiat lors du changement d’onglet.
+
 ## [1.2.4-dev.12] — 16 décembre 2026 · Développement
 
 - Le contenu du nouvel onglet apparaît en 160 ms avec un léger fondu et une remontée de 5 px. Le réglage « Réduire les animations » du système désactive cet effet.
