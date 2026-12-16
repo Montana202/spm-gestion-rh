@@ -6,6 +6,11 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.11] — 16 décembre 2026 · Développement
+
+- Paysage sur téléphone uniquement : l’en-tête (logo, compte, paramètres) défile avec la page. La barre latérale reste fixe et les marges de défilement sont adaptées.
+- L’en-tête reste fixe en portrait et sur ordinateur. Aucun changement des calculs ou des données.
+
 ## [1.2.4-dev.10] — 16 décembre 2026 · Développement
 
 - Paysage sur téléphone : largeur totale de la barre latérale limitée à 58 px CSS, sans cumuler la marge latérale iOS du côté opposé à la Dynamic Island. La marge côté Dynamic Island est conservée pour le contenu.
