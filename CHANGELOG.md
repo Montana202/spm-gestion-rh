@@ -6,6 +6,10 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.6] — 16 décembre 2026 · Développement
+
+- Planning sur téléphone : titre sur une ligne entière, année affichée sur quatre chiffres dans un sélecteur élargi, bouton Ajouter conservé sur la même ligne que l’année. Aucun changement des calculs ni des données.
+
 ## [1.2.4-dev.5] — 16 décembre 2026 · Développement
 
 - Mobile : blocage du zoom par double-tap et pincement, défilement à un doigt conservé ; animation d’ouverture et de fermeture des volets du planning, désactivée si réduction des animations demandée.
