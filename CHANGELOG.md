@@ -6,6 +6,13 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.3.0-dev.1] — 16 décembre 2026 · Développement
+
+- Premier essai de modernisation : cartes de soldes, graphique des indemnités projetées par mois de service et fenêtres de saisie.
+- Illustration genevoise SVG conservée sans modification. Navigation, horaires et règles RH inchangés.
+- Thèmes clair, sombre et système ; ordre et visibilité des modules de l’accueil personnalisables. Préférences locales séparées des données RH, alertes non masquables.
+- Contrôles syntaxiques effectués ; tests de non-régression via CI avant publication de test. Rendu Safari iPhone et préférences à valider sur appareil.
+
 ## [1.2.4-dev.13] — 16 décembre 2026 · Développement
 
 - Retour à un affichage immédiat lors du changement d’onglet.
