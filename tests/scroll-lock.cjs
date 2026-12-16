@@ -16,3 +16,21 @@ w.scrollY=210;api.show('detail');reduced=true;api.closeSheet();assert.ok(!cls.si
 mobile=false;api.show('desktop');assert.ok(!cls.size);api.closeSheet();
 api.setTab('pay');mobile=true;api.show('other');assert.ok(!cls.size);api.closeSheet();
 console.log('1.2.4-dev.8 • Verrouillage du planning et restauration du défilement OK (simulation).');
+
+
+const start=script.indexOf('function pickPlanningDay(d){'),end=script.indexOf('function detail(d){',start);
+assert.ok(start>=0&&end>start);
+const calls2=[],old={classList:{remove:k=>calls2.push('remove:'+k)},setAttribute:(k,v)=>calls2.push('old:'+v)};
+const cell={classList:{add:k=>calls2.push('add:'+k)},setAttribute:(k,v)=>calls2.push('new:'+v)};
+const sub={},side={};
+let mobile2=true;
+const app={querySelector:s=>s.includes('.calGrid')?cell:s.includes('.subtitle')?sub:s==='.selectedDay'?side:null,querySelectorAll:()=>[old]};
+const pick=new Function('app','isMobile','calls2', 'let month=12,year=2026,tab="calendar";const selectDay=d=>{if(d===99)month=1};const group=d=>2,week=d=>3,dayOverview=d=>"day"+d,draw=()=>calls2.push("draw"),detail=d=>calls2.push("detail:"+d);'+script.slice(start,end)+';return pickPlanningDay;')(app,()=>mobile2,calls2);
+pick(15);
+assert.ok(!calls2.includes('draw'));
+assert.ok(calls2.includes('old:false')&&calls2.includes('new:true')&&calls2.includes('detail:15'));
+assert.equal(sub.textContent,'Groupe 2 · Semaine 3 du tournus');
+assert.equal(side.innerHTML,'day15');
+calls2.length=0;pick(99);assert.deepEqual(calls2,['draw','detail:99']);
+mobile2=false;calls2.length=0;pick(16);assert.deepEqual(calls2,['draw']);
+console.log('Planning : sélection mobile sans reconstruction du calendrier, replis et détail OK.');

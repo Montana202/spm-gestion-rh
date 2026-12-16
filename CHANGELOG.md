@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.15] — Développement
+
+- Planning mobile : ouverture du volet en 280 ms par translation 3D seule, sans flou ni fondu animé de l'arrière-plan ; fermeture par translation seule. Réduction des animations système respectée.
+- Sélection d'un jour sans reconstruire le calendrier du mois sur mobile ; état sélectionné, sous-titre et panneau de détail actualisés. Verrouillage et restauration du défilement conservés.
+- Tests de logique de sélection et de verrouillage réussis en simulation. Fluidité réelle et fréquence d'affichage à mesurer sur iPhone ; aucune garantie de 60 images/s. Calculs RH et données inchangés.
+
 ## [1.2.4-dev.14] — Développement · retour à la version 1.2.4
 
 - À la demande de l'utilisateur, rétablissement intégral de l'interface et des fonctionnalités de 1.2.4-dev.13, correspondant à la version stable 1.2.4 sur main. Retrait des changements expérimentaux 1.3.0-dev.1 à dev.4.
