@@ -6,6 +6,14 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.5] — 16 décembre 2026 · Développement
+
+- Mobile : blocage du zoom par double-tap et pincement, défilement à un doigt conservé ; animation d’ouverture et de fermeture des volets du planning, désactivée si réduction des animations demandée.
+- Navigation : barre inférieure réduite à 46 px hors zone de sécurité, avec cibles tactiles de 44 px ; en paysage sur téléphone, barre latérale orientée selon l’angle de l’écran, avec marges de sécurité. Rendu réel iPhone à vérifier.
+- Planning : sélection de l’année dans l’en-tête, en complément de la sélection du mois. Sélecteurs horaires à deux colonnes, minutes 00/15/30/45. Les valeurs historiques hors quart d’heure restent sélectionnables pour éviter toute perte de précision ; aucun arrondi des données enregistrées.
+- Salaire : nouvelle projection annuelle brute et nette par addition des 12 mois (13e salaire, indemnités, cotisations et allocations municipales éventuelles incluses selon les règles existantes). Les montants restent masqués lorsque la fiche est masquée.
+- Arrondi du demi-13e salaire à 0,05 CHF déjà intégré depuis dev.3, conservé et testé.
+
 ## [1.2.4-dev.4] — 13 décembre 2026 · Développement
 
 - Configuration Firebase Hosting du projet de test uniquement : publication de dist-dev après les contrôles de préparation et de non-régression.

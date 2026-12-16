@@ -658,3 +658,31 @@ console.log('Tests SPM OK — horaires, HS, reprises, CA, changements d’année
  test.equal(eng.salaryCalc(2026,5).thirteen,0);
  console.log('1.2.4-dev.3 • Report transitoire et arrondi du 13e salaire OK.');
 }
+
+// 1.2.4-dev.5 — sélecteurs horaires, année et projection annuelle.
+{
+ test.deepEqual(quarterOptions(0),[0,15,30,45]);
+ test.deepEqual(quarterOptions(7),[0,7,15,30,45]);
+ test.match(timeParts('a','23:07'),/value="07" selected/);
+ test.match(timeParts('a','00:45'),/value="45" selected/);
+ test.match(calendarPage(),/id="year"/);
+ const fixture=blank();
+ fixture.yearPay[2026]={baseMode:'manual',base:8822.65,thirteen:100};
+ fixture.children=[{id:'test',birth:'2020-01-01',dependent:true}];
+ const eng=createEngine(validate(fixture)),annual=annualPayModel(2026,eng);
+ const monthly=days(1,13).map(m=>payModel(2026,m,eng));
+ const sum=f=>Math.round(monthly.reduce((a,v)=>a+Math.round(f(v)*100),0))/100;
+ test.equal(annual.available,true);
+ test.equal(annual.brut,sum(v=>v.c.brut));
+ test.equal(annual.net,sum(v=>v.total));
+ test.equal(annual.netWithoutChildren,sum(v=>v.c.net));
+ test.equal(annual.children,1200);
+ test.equal(annual.thirteen,8822.70);
+ test.equal(eng.salaryCalc(2026,6).thirteen,4411.35);
+ test.equal(eng.salaryCalc(2026,12).thirteen,4411.35);
+ const was=revealed;revealed=false;
+ test.match(payPage(),/Salaire annuel estimé/);
+ test.doesNotMatch(payPage(),/Brut annuel<\/span><[^>]*>\d/);
+ revealed=was;
+ console.log('1.2.4-dev.5 • Quarts d’heure, choix de l’année et projection annuelle OK.');
+}
