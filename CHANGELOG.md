@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.10] — 16 décembre 2026 · Développement
+
+- Paysage sur téléphone : largeur totale de la barre latérale limitée à 58 px CSS, sans cumuler la marge latérale iOS du côté opposé à la Dynamic Island. La marge côté Dynamic Island est conservée pour le contenu.
+- Cinq onglets répartis en cinq zones de hauteur égale sur toute la hauteur utile, icônes et libellés centrés ; marges de sécurité haute et basse conservées.
+- Aucun changement des calculs, des données, ni de la navigation en portrait. Rendu réel sur iPhone à vérifier.
+
 ## [1.2.4-dev.9] — 16 décembre 2026 · Développement
 
 - CI : correction du scénario de vérification du bouton Récupération, qui sélectionne désormais un service réel ; vérification complémentaire sur un jour de repos. Le paquet applicatif reste identique.
