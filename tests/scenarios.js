@@ -686,3 +686,13 @@ console.log('Tests SPM OK — horaires, HS, reprises, CA, changements d’année
  revealed=was;
  console.log('1.2.4-dev.5 • Quarts d’heure, choix de l’année et projection annuelle OK.');
 }
+
+// 1.2.4-dev.7 : libellés et avertissement des absences.
+{
+ const d=date('2026-12-24'),f=formInit('shift',d);
+ test.match(formView(f),/Absence maladie \/ accident/);
+ test.ok(!formView({...f,nature:'shift'}).includes(longAbsenceWarning));
+ test.ok(formView({...f,nature:'sick'}).includes(longAbsenceWarning));
+ test.match(dayOverview(d),/Récupération/);
+ console.log('1.2.4-dev.7 • Libellés de récupération et avertissement des absences OK.');
+}

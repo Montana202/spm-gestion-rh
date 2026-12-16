@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.7] — 16 décembre 2026 · Développement
+
+- Harmonisation des libellés de récupération dans le planning, les soldes et les confirmations.
+- Nature de la journée : « Absence maladie / accident », avec un avertissement lors de la saisie et dans le détail du jour sur les calculs des absences de longue durée non intégrés.
+- Aucun changement des règles de calcul, des codes enregistrés ou des données existantes.
+
 ## [1.2.4-dev.6] — 16 décembre 2026 · Développement
 
 - Planning sur téléphone : titre sur une ligne entière, année affichée sur quatre chiffres dans un sélecteur élargi, bouton Ajouter conservé sur la même ligne que l’année. Aucun changement des calculs ni des données.
