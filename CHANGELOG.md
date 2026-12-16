@@ -6,6 +6,11 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.2.4-dev.8] — 16 décembre 2026 · Développement
+
+- Planning mobile : blocage du défilement de l’arrière-plan pendant l’ouverture du volet et jusqu’à la fin de son animation de fermeture. Défilement intérieur maintenu, position de la page restaurée à la fermeture. Le verrou est limité au planning mobile.
+- Tests de simulation du cycle d’ouverture, de modification, de fermeture et de restauration de la position ; validation sur iPhone physique encore nécessaire.
+
 ## [1.2.4-dev.7] — 16 décembre 2026 · Développement
 
 - Harmonisation des libellés de récupération dans le planning, les soldes et les confirmations.

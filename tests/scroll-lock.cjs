@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict'),{script}=require('./source.cjs');
+const segment=script.slice(script.indexOf('let sheetCloseTimer=null'),script.indexOf('function selectDay(d)'));
+const exercise=new Function("document","window","sheet","isMobile","matchMedia","hideSnack","$","setTimeout","clearTimeout",`let form=null,pending=null,tab='calendar';\n${segment}\nreturn {show,closeSheet,syncPlanningScroll,get lock(){return planningScroll},setTab:t=>tab=t};`);
+const cls=new Set(),props=new Map(),calls=[],root={classList:{add:k=>cls.add(k),remove:k=>cls.delete(k)},style:{setProperty:(k,v)=>props.set(k,v),removeProperty:k=>props.delete(k)}};
+const sc=new Set(),inner={scrollTop:0};
+const sheet={open:false,classList:{contains:k=>sc.has(k),toggle:(k,v)=>v?sc.add(k):sc.delete(k),add:k=>sc.add(k),remove:k=>sc.delete(k)},querySelector:q=>q==='.sheetBody'?inner:null,showModal(){this.open=true},close(){this.open=false}};
+let timer,mobile=true,reduced=false;
+const w={scrollX:0,scrollY:530,scrollTo:(x,y)=>calls.push([x,y])};
+const api=exercise({documentElement:root},w,sheet,()=>mobile,()=>({matches:reduced}),()=>{},()=>({focus(){}}),fn=>{timer=fn;return 1},()=>{timer=null});
+api.show('detail');assert.ok(cls.has('planningScrollLocked'));assert.equal(props.get('--planning-scroll-top'),'-530px');
+w.scrollY=0;api.show('edit',true);assert.equal(api.lock.y,530);
+api.closeSheet();assert.ok(cls.has('planningScrollLocked')&&sheet.open);timer();
+assert.ok(!sheet.open&&!cls.size&&!props.size);assert.deepEqual(calls.at(-1),[0,530]);
+w.scrollY=210;api.show('detail');reduced=true;api.closeSheet();assert.ok(!cls.size);assert.deepEqual(calls.at(-1),[0,210]);
+mobile=false;api.show('desktop');assert.ok(!cls.size);api.closeSheet();
+api.setTab('pay');mobile=true;api.show('other');assert.ok(!cls.size);api.closeSheet();
+console.log('1.2.4-dev.8 • Verrouillage du planning et restauration du défilement OK (simulation).');
