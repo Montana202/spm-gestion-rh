@@ -1,8 +1,8 @@
 {
- "id":"./index.html?env=dev",
- "name":"SPM Gestion RH · Test",
- "short_name":"SPM RH Test",
- "description":"Version de développement réservée aux données fictives.",
+ "id":"./index.html",
+ "name":"SPM Gestion RH",
+ "short_name":"SPM RH",
+ "description":"Planning et décompte individuel des heures, congés et rémunérations.",
  "start_url":"./index.html",
  "scope":"./",
  "display":"standalone",

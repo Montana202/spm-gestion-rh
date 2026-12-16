@@ -6,83 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
-## [1.2.4-dev.13] — 16 décembre 2026 · Développement
+## [1.2.4] — 16 décembre 2026
 
-- Retour à un affichage immédiat lors du changement d’onglet.
-
-## [1.2.4-dev.12] — 16 décembre 2026 · Développement
-
-- Le contenu du nouvel onglet apparaît en 160 ms avec un léger fondu et une remontée de 5 px. Le réglage « Réduire les animations » du système désactive cet effet.
-
-## [1.2.4-dev.11] — 16 décembre 2026 · Développement
-
-- Paysage sur téléphone uniquement : l’en-tête (logo, compte, paramètres) défile avec la page. La barre latérale reste fixe et les marges de défilement sont adaptées.
-- L’en-tête reste fixe en portrait et sur ordinateur. Aucun changement des calculs ou des données.
-
-## [1.2.4-dev.10] — 16 décembre 2026 · Développement
-
-- Paysage sur téléphone : largeur totale de la barre latérale limitée à 58 px CSS, sans cumuler la marge latérale iOS du côté opposé à la Dynamic Island. La marge côté Dynamic Island est conservée pour le contenu.
-- Cinq onglets répartis en cinq zones de hauteur égale sur toute la hauteur utile, icônes et libellés centrés ; marges de sécurité haute et basse conservées.
-- Aucun changement des calculs, des données, ni de la navigation en portrait. Rendu réel sur iPhone à vérifier.
-
-## [1.2.4-dev.9] — 16 décembre 2026 · Développement
-
-- CI : correction du scénario de vérification du bouton Récupération, qui sélectionne désormais un service réel ; vérification complémentaire sur un jour de repos. Le paquet applicatif reste identique.
-
-- Téléphone en portrait : icônes et libellés des onglets descendus de 5 px, sans réduire les cibles tactiles.
-- Paysage : barre latérale affinée de 76 à 60 px hors marge de sécurité ; position côté opposé à la Dynamic Island conservée.
-- En-tête (marque, compte, paramètres) maintenu en haut pendant le défilement, sur mobile et ordinateur ; marges de défilement adaptées.
-- Aucun changement des calculs ou données. Rendu réel sur iPhone à vérifier.
-
-## [1.2.4-dev.8] — 16 décembre 2026 · Développement
-
-- Planning mobile : blocage du défilement de l’arrière-plan pendant l’ouverture du volet et jusqu’à la fin de son animation de fermeture. Défilement intérieur maintenu, position de la page restaurée à la fermeture. Le verrou est limité au planning mobile.
-- Tests de simulation du cycle d’ouverture, de modification, de fermeture et de restauration de la position ; validation sur iPhone physique encore nécessaire.
-
-## [1.2.4-dev.7] — 16 décembre 2026 · Développement
-
-- Harmonisation des libellés de récupération dans le planning, les soldes et les confirmations.
-- Nature de la journée : « Absence maladie / accident », avec un avertissement lors de la saisie et dans le détail du jour sur les calculs des absences de longue durée non intégrés.
-- Aucun changement des règles de calcul, des codes enregistrés ou des données existantes.
-
-## [1.2.4-dev.6] — 16 décembre 2026 · Développement
-
-- Planning sur téléphone : titre sur une ligne entière, année affichée sur quatre chiffres dans un sélecteur élargi, bouton Ajouter conservé sur la même ligne que l’année. Aucun changement des calculs ni des données.
-
-## [1.2.4-dev.5] — 16 décembre 2026 · Développement
-
-- Mobile : blocage du zoom par double-tap et pincement, défilement à un doigt conservé ; animation d’ouverture et de fermeture des volets du planning, désactivée si réduction des animations demandée.
-- Navigation : barre inférieure réduite à 46 px hors zone de sécurité, avec cibles tactiles de 44 px ; en paysage sur téléphone, barre latérale orientée selon l’angle de l’écran, avec marges de sécurité. Rendu réel iPhone à vérifier.
-- Planning : sélection de l’année dans l’en-tête, en complément de la sélection du mois. Sélecteurs horaires à deux colonnes, minutes 00/15/30/45. Les valeurs historiques hors quart d’heure restent sélectionnables pour éviter toute perte de précision ; aucun arrondi des données enregistrées.
-- Salaire : nouvelle projection annuelle brute et nette par addition des 12 mois (13e salaire, indemnités, cotisations et allocations municipales éventuelles incluses selon les règles existantes). Les montants restent masqués lorsque la fiche est masquée.
-- Arrondi du demi-13e salaire à 0,05 CHF déjà intégré depuis dev.3, conservé et testé.
-
-## [1.2.4-dev.4] — 13 décembre 2026 · Développement
-
-- Configuration Firebase Hosting du projet de test uniquement : publication de dist-dev après les contrôles de préparation et de non-régression.
-- Autorisation des deux origines Firebase Hosting du projet spm-gestion-rh-dev, en complément du site privé existant. Aucun accès Firebase de production.
-- GitHub Actions déclenché exclusivement sur les commits de develop ; pas de publication de pull requests ni de main. Clé Web de test fournie par un secret GitHub et vérifiée par empreinte.
-- Le site Firebase Hosting est accessible publiquement ; il est destiné exclusivement aux données fictives, avec authentification et règles Firestore de test pour les données synchronisées.
-
-## [1.2.4-dev.3] — 13 décembre 2026 · Développement
-
-- Soldes de départ : suppression des deux textes d’aide redondants. Le bloc de report automatique reste visible pendant la saisie du signe négatif seul ; il précise comment utiliser la touche ±.
-- Paie : chaque moitié du 13ᵉ salaire est arrondie au multiple de 0,05 CHF le plus proche avant le calcul du brut, des retenues et du net.
-- Mobile : barre des cinq onglets réduite de 15 px hors zone de sécurité, avec des cibles tactiles de 46 px et les icônes conservées. Les marges du contenu et des notifications sont ajustées.
-- Tests : cas du signe négatif en cours de saisie et arrondi du 13ᵉ salaire, avec comparaison de référence corrigée uniquement pour l'arrondi voulu.
-
-## [1.2.4-dev.2] — 13 décembre 2026 · Développement
-
-- Le site privé dispose de son propre projet Firebase. Les comptes de test et les sauvegardes synchronisées sont indépendants de la production. La base Firestore de test est à Zurich.
-- Chaque compte de test peut lire et mettre à jour son propre document. Une modification concurrente suspend la synchronisation.
-- Le formulaire rappelle d’utiliser un compte distinct. La préversion contrôle l’adresse du site, le projet et la clé Web avant de contacter Firebase. Les essais locaux conservent leur propre cache et leurs émulateurs.
-
-## [1.2.4-dev.1] — 13 décembre 2026 · Développement
-
-- Une adresse privée accueille la version de test issue de `develop`. Un bandeau TEST la distingue de l’application de production.
-- Les réglages, les données locales, les sauvegardes de récupération, la session de test et le cache PWA sont séparés. Le format des sauvegardes JSON existantes est conservé.
-- Les tests Firebase utilisent des comptes fictifs et des émulateurs Auth et Firestore. En l’absence de configuration Firebase de test, le site reste en mode local.
-- Les consignes de contribution et les contrôles de non-régression sont intégrés au dépôt. Aucune publication sur `main` sans accord explicite.
+- Sur téléphone, les cinq onglets s’ouvrent immédiatement. L’en-tête reste visible en portrait et défile avec la page en paysage.
+- Dans le planning, le volet d’un jour bloque le défilement de l’arrière-plan. L’année se sélectionne dans l’en-tête et les horaires se saisissent par quarts d’heure. Les minutes déjà enregistrées conservent leur précision.
+- La rubrique Salaire affiche la projection annuelle brute et nette. Chaque moitié du 13ᵉ salaire est arrondie à 0,05 CHF.
+- Les libellés de récupération et la saisie des reports négatifs ont été clarifiés. La saisie « Absence maladie / accident » précise la limite du calcul pour les absences de longue durée.
 
 ## [1.2.3] — 13 décembre 2026
 
