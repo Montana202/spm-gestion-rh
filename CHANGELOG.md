@@ -8,6 +8,8 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 
 ## [1.2.4-dev.9] — 16 décembre 2026 · Développement
 
+- CI : correction du scénario de vérification du bouton Récupération, qui sélectionne désormais un service réel ; vérification complémentaire sur un jour de repos. Le paquet applicatif reste identique.
+
 - Téléphone en portrait : icônes et libellés des onglets descendus de 5 px, sans réduire les cibles tactiles.
 - Paysage : barre latérale affinée de 76 à 60 px hors marge de sécurité ; position côté opposé à la Dynamic Island conservée.
 - En-tête (marque, compte, paramètres) maintenu en haut pendant le défilement, sur mobile et ordinateur ; marges de défilement adaptées.

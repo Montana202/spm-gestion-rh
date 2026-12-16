@@ -693,6 +693,13 @@ console.log('Tests SPM OK — horaires, HS, reprises, CA, changements d’année
  test.match(formView(f),/Absence maladie \/ accident/);
  test.ok(!formView({...f,nature:'shift'}).includes(longAbsenceWarning));
  test.ok(formView({...f,nature:'sick'}).includes(longAbsenceWarning));
- test.match(dayOverview(d),/Récupération/);
+ // Le bouton est disponible uniquement pour un service sans vacances.
+ const service=days(begin(2026),begin(2027)).find(day=>{const v=info(day);return v.x.kind==='shift'&&!v.vac;});
+ const repos=days(begin(2026),begin(2027)).find(day=>info(day).x.kind==='rest');
+ test.ok(Number.isInteger(service),'Service admissible requis');
+ test.ok(Number.isInteger(repos),'Jour de repos requis');
+ test.match(dayOverview(service),/Récupération/);
+ test.ok(dayOverview(service).includes('data-do="form:use:'+service+'"'));
+ test.doesNotMatch(dayOverview(repos),/data-do="form:use:/);
  console.log('1.2.4-dev.7 • Libellés de récupération et avertissement des absences OK.');
 }
