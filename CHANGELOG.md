@@ -6,6 +6,12 @@ Historique des versions de **SPM Gestion RH**, application de gestion personnell
 >
 > **Sauvegardes :** conservez régulièrement un export JSON de vos données. La synchronisation cloud n'est pas une sauvegarde historique.
 
+## [1.3.0-dev.3] — Développement
+
+- Graphique des indemnités : défilement horizontal natif avec inertie au doigt et au pavé tactile, glisser à la souris, accès clavier ; suppression des flèches.
+- Six mois visibles dans une fenêtre de 24 mois renouvelée au besoin après le défilement. Passage d’année et période visible indiqués ; sélection indépendante du défilement et montant principal conservé jusqu’au choix d’un autre mois.
+- Position préservée lors des actualisations du tableau de bord ; calculs et données RH inchangés. Tests de logique et de rendu HTML mis à jour ; ressenti tactile Safari à vérifier sur iPhone.
+
 ## [1.3.0-dev.2] — Développement
 
 - Graphique des indemnités : six mois visibles, navigation mois par mois vers le passé et le futur (2026–2100), y compris le changement d’année sans modifier le reste de l’accueil.
